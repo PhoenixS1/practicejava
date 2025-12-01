@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clickable Text Box</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f1f1;
+        padding: 30px;
+    }
+
+    .click-box {
+        width: 250px;
+        padding: 12px;
+        background: #fff;
+        border: 2px solid #0078ff;
+        border-radius: 6px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 16px;
+        user-select: none;
+        transition: 0.2s;
+    }
+
+    .click-box:hover {
+        background: #e8f3ff;
+    }
+
+    .image-container {
+        margin-top: 20px;
+        display: none; /* start hidden */
+        text-align: center;
+    }
+
+    .image-container img {
+        max-width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<div class="click-box" id="textBox">
+    Click here to show the photo
+</div>
+
+<div class="image-container" id="photoArea">
+    <img src="https://via.placeholder.com/300x200.png?text=Your+Photo" alt="Displayed Image">
+</div>
+
+<script>
+    document.getElementById("textBox").addEventListener("click", function() {
+        const photo = document.getElementById("photoArea");
+
+        // Toggle visibility
+        if (photo.style.display === "none") {
+            photo.style.display = "block";
+        } else {
+            photo.style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
